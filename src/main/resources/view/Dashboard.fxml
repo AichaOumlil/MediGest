@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.DashboardController">
+   <padding>
+      <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+   </padding>
+   <children>
+      <Label styleClass="page-title" text="Tableau de bord" />
+      <HBox spacing="18.0">
+         <children>
+            <VBox maxWidth="Infinity" prefWidth="1.0" spacing="4.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="subtitle" text="Patients" />
+                  <Label fx:id="lblPatients" styleClass="stat-number" text="0" />
+               </children>
+            </VBox>
+            <VBox maxWidth="Infinity" prefWidth="1.0" spacing="4.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="subtitle" text="Rendez-vous aujourd'hui" />
+                  <Label fx:id="lblAujourdhui" styleClass="stat-number" text="0" />
+               </children>
+            </VBox>
+            <VBox maxWidth="Infinity" prefWidth="1.0" spacing="4.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="subtitle" text="En attente" />
+                  <Label fx:id="lblEnAttente" styleClass="stat-number" text="0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox spacing="8.0" styleClass="card">
+         <children>
+            <Label styleClass="dash-title" text="Prochains rendez-vous" />
+            <VBox fx:id="listeRdv" spacing="2.0" />
+         </children>
+      </VBox>
+   </children>
+</VBox>

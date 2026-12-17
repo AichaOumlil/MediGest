@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.RdvListController">
+   <padding>
+      <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+   </padding>
+   <fx:define>
+      <ToggleGroup fx:id="filtreGroup" />
+   </fx:define>
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="page-title" text="Rendez-vous" />
+                  <Label fx:id="lblSousTitre" styleClass="subtitle" text="0 rendez-vous prévus cette semaine" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#ouvrirCalendrier" styleClass="btn-secondary" text="Calendrier" />
+            <Button onAction="#nouveau" styleClass="btn-primary" text="+ Nouveau rendez-vous" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0">
+         <children>
+            <TextField fx:id="searchField" promptText="Rechercher un patient…" HBox.hgrow="ALWAYS" />
+            <ToggleButton fx:id="btnTous" selected="true" styleClass="filter-btn" text="Tous" toggleGroup="$filtreGroup" />
+            <ToggleButton fx:id="btnAujourdhui" styleClass="filter-btn" text="Aujourd'hui" toggleGroup="$filtreGroup" />
+            <ToggleButton fx:id="btnSemaine" styleClass="filter-btn" text="Cette semaine" toggleGroup="$filtreGroup" />
+         </children>
+      </HBox>
+      <TableView fx:id="table" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colPatient" prefWidth="260.0" text="Patient" />
+            <TableColumn fx:id="colDate" prefWidth="200.0" text="Date et heure" />
+            <TableColumn fx:id="colMedecin" prefWidth="180.0" text="Médecin" />
+            <TableColumn fx:id="colStatut" prefWidth="150.0" text="Statut" />
+            <TableColumn fx:id="colActions" prefWidth="120.0" text="Actions" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+         <placeholder>
+            <Label text="Aucun rendez-vous" />
+         </placeholder>
+      </TableView>
+   </children>
+</VBox>
