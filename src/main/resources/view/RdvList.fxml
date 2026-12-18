@@ -4,14 +4,17 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!-- Page "Rendez-vous" en mode liste (contrôleur : RdvListController) -->
 <VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.RdvListController">
    <padding>
       <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
    </padding>
+   <!-- fx:define : objet non visible. Ici le groupe qui garantit qu'un seul bouton de filtre est actif à la fois -->
    <fx:define>
       <ToggleGroup fx:id="filtreGroup" />
    </fx:define>
    <children>
+      <!-- En-tête : titre + sous-titre à gauche, boutons à droite (le Region qui s'étire pousse les boutons à droite) -->
       <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
             <VBox spacing="2.0">
@@ -25,6 +28,7 @@
             <Button onAction="#nouveau" styleClass="btn-primary" text="+ Nouveau rendez-vous" />
          </children>
       </HBox>
+      <!-- Barre de recherche + filtres (Tous / Aujourd'hui / Cette semaine) -->
       <HBox spacing="10.0">
          <children>
             <TextField fx:id="searchField" promptText="Rechercher un patient…" HBox.hgrow="ALWAYS" />
@@ -33,11 +37,11 @@
             <ToggleButton fx:id="btnSemaine" styleClass="filter-btn" text="Cette semaine" toggleGroup="$filtreGroup" />
          </children>
       </HBox>
+      <!-- Tableau des rendez-vous : chaque colonne est remplie dans RdvListController.initialize() -->
       <TableView fx:id="table" VBox.vgrow="ALWAYS">
          <columns>
             <TableColumn fx:id="colPatient" prefWidth="260.0" text="Patient" />
             <TableColumn fx:id="colDate" prefWidth="200.0" text="Date et heure" />
-            <TableColumn fx:id="colMedecin" prefWidth="180.0" text="Médecin" />
             <TableColumn fx:id="colStatut" prefWidth="150.0" text="Statut" />
             <TableColumn fx:id="colActions" prefWidth="120.0" text="Actions" />
          </columns>

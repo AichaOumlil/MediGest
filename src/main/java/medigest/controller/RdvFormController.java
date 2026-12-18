@@ -5,64 +5,71 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
-import medigest.dao.MedecinDAO;
 import medigest.dao.PatientDAO;
 import medigest.dao.RendezVousDAO;
-import medigest.model.Medecin;
 import medigest.model.Patient;
 import medigest.model.RendezVous;
 import medigest.model.Statut;
 import medigest.util.Ui;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-/** Formulaire partagé : Nouveau rendez-vous / Modifier le rendez-vous. */
+/**
+ * Formulaire partagé : "Nouveau rendez-vous" ET "Modifier le rendez-vous" (liée à RdvForm.fxml).
+ * Le même écran sert aux deux cas :
+ *   - editing == null  → on CRÉE un nouveau RDV ;
+ *   - editing != null  → on MODIFIE le RDV existant (le statut et le bouton "Annuler le rendez-vous" apparaissent).
+ */
 public class RdvFormController {
 
-    @FXML private Label lblTitre, errGlobal, errPatient, errMedecin, errDate, errHeure;
-    @FXML private ComboBox<Patient> cbPatient;
-    @FXML private ComboBox<Medecin> cbMedecin;
-    @FXML private DatePicker dpDate;
-    @FXML private TextField tfHeure;
-    @FXML private ComboBox<Statut> cbStatut;
-    @FXML private TextArea taMotif;
-    @FXML private VBox boxStatut;
-    @FXML private Button btnAnnulerRdv;
+    // ---- composants du fichier RdvForm.fxml (reliés par leur fx:id) ----
+    // err... = petits messages d'erreur rouges affichés sous chaque champ
+    @FXML private Label lblTitre, errGlobal, errPatient, errDate, errHeure;
+    @FXML private ComboBox<Patient> cbPatient;    // liste déroulante des patients
+    @FXML private DatePicker dpDate;              // calendrier de choix de date
+    @FXML private TextField tfHeure;              // saisie de l'heure (hh:mm)
+    @FXML private ComboBox<Statut> cbStatut;      // liste déroulante du statut (visible seulement en modification)
+    @FXML private TextArea taMotif;               // motif de la consultation
+    @FXML private VBox boxStatut;                 // bloc contenant le statut (caché en création)
+    @FXML private Button btnAnnulerRdv;           // bouton rouge "Annuler le rendez-vous" (caché en création)
 
     private static final DateTimeFormatter FR = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private RendezVous editing;   // null = création
+    private RendezVous editing;   // le RDV qu'on modifie ; null = on est en train d'en créer un nouveau
 
+    /** Appelée automatiquement quand l'écran est chargé : prépare les listes et le sélecteur de date. */
     @FXML
     private void initialize() {
         try {
+            // remplit la liste déroulante avec tous les patients de la base
             cbPatient.setItems(FXCollections.observableArrayList(PatientDAO.findAll()));
-            // les médecins "En congé" ne sont pas proposés
-            cbMedecin.setItems(FXCollections.observableArrayList(
-                    MedecinDAO.findAll().stream().filter(Medecin::isDisponible).toList()));
-            if (!cbMedecin.getItems().isEmpty()) cbMedecin.getSelectionModel().selectFirst();
         } catch (RuntimeException e) {
             Ui.error("Connexion à MySQL impossible.\n" + e.getMessage());
         }
 
+        // la liste des statuts = les 4 valeurs de l'enum ; par défaut "En attente"
         cbStatut.setItems(FXCollections.observableArrayList(Statut.values()));
         cbStatut.setValue(Statut.EN_ATTENTE);
 
+        // --- format de la date : l'utilisateur tape "jj/mm/aaaa" ---
         dpDate.setPromptText("jj/mm/aaaa");
+        // le "converter" traduit LocalDate ⇄ texte dans les deux sens
         dpDate.setConverter(new StringConverter<LocalDate>() {
             @Override public String toString(LocalDate d) { return d == null ? "" : FR.format(d); }
             @Override public LocalDate fromString(String s) {
                 try { return s == null || s.isBlank() ? null : LocalDate.parse(s.trim(), FR); }
-                catch (Exception e) { return null; }
+                catch (Exception e) { return null; }   // texte invalide → null (l'erreur sera affichée à l'enregistrement)
             }
         });
-        // désactive les jours où le médecin ne consulte pas
+
+        // grise et désactive les dimanches dans le calendrier déroulant
+        // (le cabinet est fermé le dimanche : le calendrier de l'application n'affiche que Lun → Sam)
         dpDate.setDayCellFactory(p -> new DateCell() {
             @Override public void updateItem(LocalDate d, boolean empty) {
                 super.updateItem(d, empty);
-                Medecin m = cbMedecin.getValue();
-                if (!empty && m != null && !m.getJours().contains(d.getDayOfWeek())) {
+                if (!empty && d.getDayOfWeek() == DayOfWeek.SUNDAY) {
                     setDisable(true);
                     setStyle("-fx-opacity: 0.35;");
                 }
@@ -70,74 +77,91 @@ public class RdvFormController {
         });
     }
 
-    // ---- appelé par MainController ----
+    // =====================================================================
+    //   appelé par MainController (voir showForm) pour pré-remplir le formulaire
+    // =====================================================================
+
+    /** Mode MODIFICATION : on reçoit un RDV existant et on remplit tous les champs avec ses valeurs. */
     public void setRendezVous(RendezVous r) {
         this.editing = r;
         lblTitre.setText("Modifier le rendez-vous");
-        Ui.setShown(boxStatut, true);
-        Ui.setShown(btnAnnulerRdv, true);
+        Ui.setShown(boxStatut, true);        // on montre le choix du statut
+        Ui.setShown(btnAnnulerRdv, true);    // et le bouton "Annuler le rendez-vous"
 
-        if (!cbMedecin.getItems().contains(r.getMedecin())) cbMedecin.getItems().add(r.getMedecin());
         cbPatient.setValue(r.getPatient());
-        cbMedecin.setValue(r.getMedecin());
         dpDate.setValue(r.getDate());
         tfHeure.setText(r.getHeure().toString());
         cbStatut.setValue(r.getStatut());
         taMotif.setText(r.getMotif());
     }
 
+    /** Mode CRÉATION depuis le calendrier : la date du jour sélectionné est déjà remplie. */
     public void setDefaultDate(LocalDate d) { dpDate.setValue(d); }
 
-    // ---- actions ----
+    // =====================================================================
+    //                              ACTIONS
+    // =====================================================================
+
+    /** Bouton "Enregistrer" : 1) valide les champs  2) vérifie le créneau  3) INSERT ou UPDATE en base. */
     @FXML
     private void enregistrer() {
-        clearErrors();
-        boolean ok = true;
+        clearErrors();      // on efface les anciens messages d'erreur
+        boolean ok = true;  // passe à false dès qu'un champ est invalide
 
+        // ---- lecture des champs ----
         Patient p = cbPatient.getValue();
-        Medecin m = cbMedecin.getValue();
+        // on lit le TEXTE tapé dans le DatePicker (getEditor) puis on le convertit en date
         LocalDate d = dpDate.getConverter().fromString(dpDate.getEditor().getText());
         String t = tfHeure.getText() == null ? "" : tfHeure.getText().trim();
         LocalTime h = null;
 
+        // ---- validation : on affiche l'erreur sous le champ concerné ----
         if (p == null) { Ui.showError(errPatient, cbPatient, "Veuillez choisir un patient."); ok = false; }
-        if (m == null) { Ui.showError(errMedecin, cbMedecin, "Veuillez choisir un médecin."); ok = false; }
         if (d == null) {
             Ui.showError(errDate, dpDate, "Date invalide (jj/mm/aaaa)."); ok = false;
-        } else if (m != null && !m.getJours().contains(d.getDayOfWeek())) {
-            Ui.showError(errDate, dpDate, m + " ne consulte pas ce jour."); ok = false;
+        } else if (d.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            Ui.showError(errDate, dpDate, "Le cabinet est fermé le dimanche."); ok = false;
         }
+        // expression régulière : "9:30", "09:30", "23:59" acceptés ; "25:00" ou "9h30" refusés
         if (!t.matches("([01]?\\d|2[0-3]):[0-5]\\d")) {
             Ui.showError(errHeure, tfHeure, "Heure invalide (hh:mm)."); ok = false;
         } else {
+            // "9:30" (4 caractères) → "09:30" pour que LocalTime.parse l'accepte
             h = LocalTime.parse(t.length() == 4 ? "0" + t : t);
         }
-        if (!ok) return;
+        if (!ok) return;   // au moins une erreur → on s'arrête, l'utilisateur corrige
 
+        // un nouveau RDV est toujours "En attente" ; en modification on prend le statut choisi
         Statut statut = editing == null ? Statut.EN_ATTENTE : cbStatut.getValue();
         try {
+            // ---- vérification du créneau : pas deux RDV à la même date + heure ----
+            // (un RDV annulé ne bloque pas le créneau ; en modification on s'exclut soi-même avec excludeId)
             int excludeId = editing == null ? -1 : editing.getId();
-            if (statut != Statut.ANNULE && RendezVousDAO.creneauPris(m.getId(), d, h, excludeId)) {
-                errGlobal.setText("Ce créneau est déjà pris pour " + m + ". Choisissez une autre heure.");
+            if (statut != Statut.ANNULE && RendezVousDAO.creneauPris(d, h, excludeId)) {
+                errGlobal.setText("Ce créneau est déjà pris. Choisissez une autre heure.");
                 Ui.setShown(errGlobal, true);
                 Ui.showError(errHeure, tfHeure, "Créneau indisponible (" + h + ").");
                 return;
             }
+            // ---- on remplit l'objet RendezVous (le même objet si modification, un nouveau sinon) ----
             RendezVous r = editing != null ? editing : new RendezVous();
-            r.setPatient(p); r.setMedecin(m); r.setDate(d); r.setHeure(h);
+            r.setPatient(p); r.setDate(d); r.setHeure(h);
             r.setStatut(statut);
             r.setMotif(taMotif.getText() == null ? "" : taMotif.getText().trim());
+            // création → INSERT ; modification → UPDATE
             if (editing == null) RendezVousDAO.insert(r); else RendezVousDAO.update(r);
         } catch (RuntimeException e) {
             Ui.error("Erreur lors de l'enregistrement :\n" + e.getMessage());
             return;
         }
-        MainController.get().goBack();
+        MainController.get().goBack();   // succès → retour à la page précédente (liste, calendrier ou dashboard)
     }
 
+    /** Bouton rouge "Annuler le rendez-vous" : on ne supprime pas la ligne, on passe son statut à "Annulé". */
     @FXML
     private void annulerRendezVous() {
-        if (editing == null) return;
+        if (editing == null) return;   // sécurité : rien à annuler en mode création
+        // Ui.confirm affiche une boîte "Retour / Oui, annuler" et renvoie true si on confirme
         if (Ui.confirm("Annuler ce rendez-vous ? Son statut passera à « Annulé ».", "Oui, annuler")) {
             try {
                 editing.setStatut(Statut.ANNULE);
@@ -150,12 +174,13 @@ public class RdvFormController {
         }
     }
 
+    /** Bouton "Annuler" (gris) : quitte le formulaire sans rien enregistrer. */
     @FXML private void retour() { MainController.get().goBack(); }
 
+    /** Cache tous les messages d'erreur et retire le contour rouge des champs. */
     private void clearErrors() {
         Ui.setShown(errGlobal, false);
         Ui.clearError(errPatient, cbPatient);
-        Ui.clearError(errMedecin, cbMedecin);
         Ui.clearError(errDate, dpDate);
         Ui.clearError(errHeure, tfHeure);
     }

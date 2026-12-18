@@ -4,33 +4,29 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!-- Formulaire "Nouveau rendez-vous" / "Modifier le rendez-vous" (contrôleur : RdvFormController) -->
 <VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.RdvFormController">
    <padding>
       <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
    </padding>
    <children>
       <Label fx:id="lblTitre" styleClass="page-title" text="Nouveau rendez-vous" />
+      <!-- Message d'erreur général (ex : créneau déjà pris) : caché (visible=false, managed=false) tant qu'il n'y a pas d'erreur -->
       <Label fx:id="errGlobal" managed="false" maxWidth="760.0" styleClass="alert-error" visible="false" wrapText="true" />
       <VBox maxWidth="760.0" spacing="14.0" styleClass="card">
          <children>
+            <!-- Grille à 2 colonnes (50 % / 50 %). GridPane.rowIndex / columnIndex = position du champ dans la grille -->
             <GridPane hgap="20.0" vgap="14.0">
                <columnConstraints>
                   <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
                   <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
                </columnConstraints>
                <children>
-                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0">
                      <children>
                         <Label styleClass="field-label" text="Patient" />
                         <ComboBox fx:id="cbPatient" maxWidth="Infinity" promptText="Sélectionner un patient" />
                         <Label fx:id="errPatient" managed="false" styleClass="error-label" visible="false" />
-                     </children>
-                  </VBox>
-                  <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                     <children>
-                        <Label styleClass="field-label" text="Médecin" />
-                        <ComboBox fx:id="cbMedecin" maxWidth="Infinity" />
-                        <Label fx:id="errMedecin" managed="false" styleClass="error-label" visible="false" />
                      </children>
                   </VBox>
                   <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
@@ -49,6 +45,7 @@
                   </VBox>
                   <VBox fx:id="boxStatut" managed="false" spacing="4.0" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="2">
                      <children>
+                        <!-- Le statut n'apparaît qu'en modification (caché par défaut, affiché par setRendezVous) -->
                         <Label styleClass="field-label" text="Statut" />
                         <ComboBox fx:id="cbStatut" maxWidth="Infinity" />
                      </children>
@@ -63,6 +60,7 @@
             </GridPane>
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
+                  <!-- Boutons : "Annuler le rendez-vous" (rouge, seulement en modification) / "Annuler" (quitter) / "Enregistrer" -->
                   <Button fx:id="btnAnnulerRdv" managed="false" onAction="#annulerRendezVous" styleClass="btn-danger-outline" text="Annuler le rendez-vous" visible="false" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Button onAction="#retour" styleClass="btn-secondary" text="Annuler" />

@@ -9,48 +9,73 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * DAO = "Data Access Object" : la SEULE classe qui parle à MySQL pour les rendez-vous.
+ * Les contrôleurs (Dashboard, Liste, Calendrier, Formulaire) n'écrivent jamais de SQL :
+ * ils appellent les méthodes de cette classe.
+ *
+ * Toutes les méthodes sont "static" → on les appelle directement : RendezVousDAO.findAll()
+ */
 public class RendezVousDAO {
 
+    /**
+     * Début commun de toutes les requêtes SELECT.
+     * On récupère le RDV (r) + les infos du patient (p) grâce au JOIN.
+     * Les alias (pid, pnom, pprenom) évitent les conflits de noms de colonnes ("nom" existe une fois chez le patient).
+     * Chaque méthode de lecture ajoute ensuite sa propre fin : WHERE ... ORDER BY ...
+     */
     private static final String BASE =
         "SELECT r.id, r.date_rdv, r.heure, r.statut, r.motif, " +
-        "p.id pid, p.nom pnom, p.prenom pprenom, " +
-        "m.id mid, m.nom mnom, m.prenom mprenom, m.specialite mspec, m.statut mstatut, m.jours mjours " +
+        "p.id pid, p.nom pnom, p.prenom pprenom " +
         "FROM rendez_vous r " +
-        "JOIN patient p ON p.id = r.patient_id " +
-        "JOIN medecin m ON m.id = r.medecin_id ";
+        "JOIN patient p ON p.id = r.patient_id ";
 
+    // =====================================================================
+    //                              LECTURE
+    // =====================================================================
+
+    /** Tous les rendez-vous, du plus ancien au plus récent (utilisé par la page "Liste"). */
     public static List<RendezVous> findAll() {
         return query(BASE + "ORDER BY r.date_rdv, r.heure");
     }
 
+    /** Les rendez-vous entre deux dates (incluses). Utilisé par le calendrier (mois / semaine / jour). */
     public static List<RendezVous> findBetween(LocalDate from, LocalDate to) {
         return query(BASE + "WHERE r.date_rdv BETWEEN ? AND ? ORDER BY r.date_rdv, r.heure",
                 Date.valueOf(from), Date.valueOf(to));
     }
 
-    /** Nombre de RDV confirmés pour un jour donné. */
+    // ---------------------- statistiques du tableau de bord ----------------------
+
+    /** Nombre de RDV CONFIRMÉS pour un jour donné (carte "Rendez-vous aujourd'hui" du dashboard). */
     public static int countByDate(LocalDate d) {
         return count("SELECT COUNT(*) FROM rendez_vous WHERE date_rdv = ? AND statut = 'CONFIRME'", Date.valueOf(d));
     }
 
-    /** "En attente" = tous les RDV sauf confirmés et annulés. */
+    /** "En attente" = tous les RDV sauf confirmés et annulés (carte "En attente" du dashboard). */
     public static int countEnAttente() {
+        // try-with-resources : la connexion, le statement et le résultat sont fermés automatiquement
         try (Connection c = Database.get(); Statement st = c.createStatement();
              ResultSet rs = st.executeQuery(
                 "SELECT COUNT(*) FROM rendez_vous WHERE statut NOT IN ('CONFIRME','ANNULE')")) {
-            rs.next();
-            return rs.getInt(1);
+            rs.next();                 // on se place sur la 1re (et unique) ligne du résultat
+            return rs.getInt(1);       // 1re colonne = le COUNT(*)
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
+    /** Méthode utilitaire privée : exécute un "SELECT COUNT(*)" qui a UN seul paramètre (le ?). */
     private static int count(String sql, Object param) {
         try (Connection c = Database.get(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setObject(1, param);
+            ps.setObject(1, param);    // remplace le "?" de la requête par la valeur
             try (ResultSet rs = ps.executeQuery()) { rs.next(); return rs.getInt(1); }
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
-    /** Prochains RDV (confirmés ou en attente), à partir de maintenant. */
+    /**
+     * Les prochains RDV (confirmés ou en attente) à partir de MAINTENANT.
+     * limit = nombre maximum de lignes (le dashboard demande 5).
+     * Condition : date dans le futur, OU aujourd'hui avec une heure qui n'est pas encore passée.
+     */
     public static List<RendezVous> findUpcoming(int limit) {
         Date today = Date.valueOf(LocalDate.now());
         return query(BASE + "WHERE (r.date_rdv > ? OR (r.date_rdv = ? AND r.heure >= ?)) " +
@@ -59,68 +84,83 @@ public class RendezVousDAO {
                      today, today, Time.valueOf(LocalTime.now().withSecond(0).withNano(0)));
     }
 
+    /**
+     * Exécute une requête SELECT et transforme chaque ligne en objet RendezVous.
+     * "Object... params" = nombre variable de paramètres, qui remplacent les "?" dans l'ordre.
+     * Utiliser des "?" (requête préparée) protège contre l'injection SQL.
+     */
     private static List<RendezVous> query(String sql, Object... params) {
         List<RendezVous> list = new ArrayList<>();
         try (Connection c = Database.get(); PreparedStatement ps = c.prepareStatement(sql)) {
-            for (int i = 0; i < params.length; i++) ps.setObject(i + 1, params[i]);
+            for (int i = 0; i < params.length; i++) ps.setObject(i + 1, params[i]);  // les "?" commencent à 1
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) list.add(map(rs));
+                while (rs.next()) list.add(map(rs));   // une ligne SQL → un objet RendezVous
             }
         } catch (SQLException e) { throw new RuntimeException(e); }
         return list;
     }
 
+    /** Convertit la ligne courante du ResultSet en objet RendezVous. */
     private static RendezVous map(ResultSet rs) throws SQLException {
         RendezVous r = new RendezVous();
         r.setId(rs.getInt("id"));
         r.setDate(rs.getDate("date_rdv").toLocalDate());
+        // withSecond(0).withNano(0) : MySQL renvoie "09:00:00", on garde seulement "09:00"
         r.setHeure(rs.getTime("heure").toLocalTime().withSecond(0).withNano(0));
-        r.setStatut(Statut.valueOf(rs.getString("statut")));
+        r.setStatut(Statut.valueOf(rs.getString("statut")));   // texte "CONFIRME" → valeur de l'enum
         r.setMotif(rs.getString("motif"));
         r.setPatient(new Patient(rs.getInt("pid"), rs.getString("pnom"), rs.getString("pprenom")));
-        r.setMedecin(new Medecin(rs.getInt("mid"), rs.getString("mnom"), rs.getString("mprenom"),
-                rs.getString("mspec"), rs.getString("mstatut"), rs.getString("mjours")));
         return r;
     }
 
+    // =====================================================================
+    //                              ÉCRITURE
+    // =====================================================================
+
+    /** Ajoute un nouveau rendez-vous dans la base. */
     public static void insert(RendezVous r) {
-        String sql = "INSERT INTO rendez_vous (patient_id, medecin_id, date_rdv, heure, statut, motif) VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO rendez_vous (patient_id, date_rdv, heure, statut, motif) VALUES (?,?,?,?,?)";
         try (Connection c = Database.get(); PreparedStatement ps = c.prepareStatement(sql)) {
-            fill(ps, r);
-            ps.executeUpdate();
+            fill(ps, r);               // remplit les 5 "?"
+            ps.executeUpdate();        // exécute l'INSERT
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
+    /** Modifie un rendez-vous existant (identifié par son id). Sert aussi à "annuler" (statut → ANNULE). */
     public static void update(RendezVous r) {
-        String sql = "UPDATE rendez_vous SET patient_id=?, medecin_id=?, date_rdv=?, heure=?, statut=?, motif=? WHERE id=?";
+        String sql = "UPDATE rendez_vous SET patient_id=?, date_rdv=?, heure=?, statut=?, motif=? WHERE id=?";
         try (Connection c = Database.get(); PreparedStatement ps = c.prepareStatement(sql)) {
             fill(ps, r);
-            ps.setInt(7, r.getId());
+            ps.setInt(6, r.getId());   // 6e "?" = le WHERE id=?
             ps.executeUpdate();
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
+    /** Remplit les 5 premiers "?" (partagés entre INSERT et UPDATE) avec les valeurs du RDV. */
     private static void fill(PreparedStatement ps, RendezVous r) throws SQLException {
         ps.setInt(1, r.getPatient().getId());
-        ps.setInt(2, r.getMedecin().getId());
-        ps.setDate(3, Date.valueOf(r.getDate()));
-        ps.setTime(4, Time.valueOf(r.getHeure()));
-        ps.setString(5, r.getStatut().name());
-        ps.setString(6, r.getMotif());
+        ps.setDate(2, Date.valueOf(r.getDate()));
+        ps.setTime(3, Time.valueOf(r.getHeure()));
+        ps.setString(4, r.getStatut().name());   // name() = "EN_ATTENTE" (et non le libellé "En attente")
+        ps.setString(5, r.getMotif());
     }
 
-    /** Vrai si le médecin a déjà un RDV (non annulé) à ce créneau. excludeId = -1 pour une création. */
-    public static boolean creneauPris(int medecinId, LocalDate date, LocalTime heure, int excludeId) {
-        String sql = "SELECT COUNT(*) FROM rendez_vous WHERE medecin_id=? AND date_rdv=? AND heure=? " +
+    /**
+     * Vérifie si le créneau (date + heure) est déjà occupé par un autre RDV NON annulé.
+     * excludeId = id du RDV qu'on est en train de modifier (pour ne pas se bloquer soi-même) ;
+     *             -1 pour une création (aucun RDV à exclure).
+     * @return true si le créneau est déjà pris.
+     */
+    public static boolean creneauPris(LocalDate date, LocalTime heure, int excludeId) {
+        String sql = "SELECT COUNT(*) FROM rendez_vous WHERE date_rdv=? AND heure=? " +
                      "AND statut <> 'ANNULE' AND id <> ?";
         try (Connection c = Database.get(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, medecinId);
-            ps.setDate(2, Date.valueOf(date));
-            ps.setTime(3, Time.valueOf(heure));
-            ps.setInt(4, excludeId);
+            ps.setDate(1, Date.valueOf(date));
+            ps.setTime(2, Time.valueOf(heure));
+            ps.setInt(3, excludeId);
             try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
-                return rs.getInt(1) > 0;
+                return rs.getInt(1) > 0;   // plus de 0 résultat = il y a déjà un RDV
             }
         } catch (SQLException e) { throw new RuntimeException(e); }
     }

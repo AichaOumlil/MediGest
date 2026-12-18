@@ -3,21 +3,24 @@ package medigest.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/**
+ * Modèle (classe de données) : un rendez-vous.
+ * Cet objet correspond à UNE ligne de la table "rendez_vous" dans MySQL.
+ * Il ne contient aucune logique : seulement des champs + getters/setters.
+ */
 public class RendezVous {
-    private int id;
-    private Patient patient;
-    private Medecin medecin;
-    private LocalDate date;
-    private LocalTime heure;
-    private Statut statut = Statut.EN_ATTENTE;
-    private String motif;
+    private int id;                                   // identifiant (clé primaire en base)
+    private Patient patient;                          // le patient concerné (objet complet, pas juste l'id)
+    private LocalDate date;                           // jour du rendez-vous
+    private LocalTime heure;                          // heure du rendez-vous
+    private Statut statut = Statut.EN_ATTENTE;        // par défaut, un nouveau RDV est "En attente"
+    private String motif;                             // raison de la consultation (texte libre)
 
+    // ---- getters / setters : servent à lire et à modifier les champs ci-dessus ----
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public Patient getPatient() { return patient; }
     public void setPatient(Patient patient) { this.patient = patient; }
-    public Medecin getMedecin() { return medecin; }
-    public void setMedecin(Medecin medecin) { this.medecin = medecin; }
     public LocalDate getDate() { return date; }
     public void setDate(LocalDate date) { this.date = date; }
     public LocalTime getHeure() { return heure; }
@@ -27,7 +30,7 @@ public class RendezVous {
     public String getMotif() { return motif; }
     public void setMotif(String motif) { this.motif = motif; }
 
-    /** ex : "09:00 Sara E." */
+    /** Petit texte court affiché dans les "chips" du calendrier. ex : "09:00 Sara E." */
     public String shortLabel() {
         return heure + " " + patient.getPrenom() + " " + patient.getNom().charAt(0) + ".";
     }

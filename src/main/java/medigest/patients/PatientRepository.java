@@ -1,7 +1,6 @@
 package medigest.patients;
 
 import medigest.db.Database;
-import medigest.model.Medecin;
 import medigest.model.RendezVous;
 import medigest.model.Statut;
 
@@ -46,9 +45,8 @@ public class PatientRepository {
 
     /** Historique d'un patient (du plus récent au plus ancien), objets RendezVous du module de binôme. */
     public static List<RendezVous> historique(int patientId) {
-        String sql = "SELECT r.id, r.date_rdv, r.heure, r.statut, r.motif, " +
-            "m.id mid, m.nom mnom, m.prenom mprenom, m.specialite mspec, m.statut mstatut, m.jours mjours " +
-            "FROM rendez_vous r JOIN medecin m ON m.id = r.medecin_id " +
+        String sql = "SELECT r.id, r.date_rdv, r.heure, r.statut, r.motif " +
+            "FROM rendez_vous r " +
             "WHERE r.patient_id = ? ORDER BY r.date_rdv DESC, r.heure DESC";
         List<RendezVous> list = new ArrayList<>();
         try (Connection c = Database.get(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -61,8 +59,6 @@ public class PatientRepository {
                     r.setHeure(rs.getTime("heure").toLocalTime().withSecond(0).withNano(0));
                     r.setStatut(Statut.valueOf(rs.getString("statut")));
                     r.setMotif(rs.getString("motif"));
-                    r.setMedecin(new Medecin(rs.getInt("mid"), rs.getString("mnom"), rs.getString("mprenom"),
-                            rs.getString("mspec"), rs.getString("mstatut"), rs.getString("mjours")));
                     list.add(r);
                 }
             }
