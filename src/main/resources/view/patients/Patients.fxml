@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="racine" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.patients.PatientListController">
+   <children>
+      <VBox spacing="18.0" styleClass="page">
+         <padding>
+            <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="page-title" text="Patients" />
+                        <Label fx:id="lblSousTitre" styleClass="subtitle" text="0 patient" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#onNouveauPatient" styleClass="btn-primary" text="+ Nouveau patient" />
+               </children>
+            </HBox>
+            <TextField fx:id="rechercheField" promptText="Rechercher par nom, téléphone ou CIN…" />
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colNom" prefWidth="260.0" text="Nom" />
+                  <TableColumn fx:id="colCin" prefWidth="150.0" text="CIN" />
+                  <TableColumn fx:id="colTel" prefWidth="180.0" text="Téléphone" />
+                  <TableColumn fx:id="colDernier" prefWidth="170.0" text="Dernier RDV" />
+                  <TableColumn fx:id="colActions" prefWidth="260.0" text="Actions" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+               <placeholder>
+                  <Label text="Aucun patient trouvé" />
+               </placeholder>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="racine" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.patients.PatientDetailController">
+   <children>
+      <VBox spacing="18.0" styleClass="page">
+         <padding>
+            <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button onAction="#onRetour" styleClass="btn-secondary" text="‹ Patients" />
+                  <Region prefWidth="6.0" />
+                  <StackPane styleClass="avatar">
+                     <children>
+                        <Label fx:id="initialesLabel" styleClass="avatar-text" />
+                     </children>
+                  </StackPane>
+                  <Label fx:id="nomLabel" styleClass="page-title" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#onPrendreRdv" styleClass="btn-primary" text="Prendre rendez-vous" />
+                  <Button onAction="#onModifier" styleClass="btn-secondary" text="Modifier" />
+                  <Button onAction="#onSupprimer" styleClass="btn-danger-outline" text="Supprimer" />
+               </children>
+            </HBox>
+            <GridPane hgap="24.0" styleClass="card" vgap="20.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="33.4" />
+               </columnConstraints>
+               <children>
+                  <VBox spacing="3.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label styleClass="info-caption" text="Date de naissance" />
+                        <Label fx:id="naissanceLabel" styleClass="info-value" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label styleClass="info-caption" text="Sexe" />
+                        <Label fx:id="sexeLabel" styleClass="info-value" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                     <children>
+                        <Label styleClass="info-caption" text="CIN" />
+                        <Label fx:id="cinLabel" styleClass="info-value" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label styleClass="info-caption" text="Téléphone" />
+                        <Label fx:id="telephoneLabel" styleClass="info-value" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label styleClass="info-caption" text="E-mail" />
+                        <Label fx:id="emailLabel" styleClass="info-value" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <children>
+                        <Label styleClass="info-caption" text="Adresse" />
+                        <Label fx:id="adresseLabel" styleClass="info-value" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+            <VBox spacing="6.0" styleClass="card" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label styleClass="dash-title" text="Historique des rendez-vous" />
+                  <ScrollPane fitToWidth="true" styleClass="transparent-scroll" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox fx:id="historiqueBox" />
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>
