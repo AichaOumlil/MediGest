@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.patients.LoginController">
+   <children>
+      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="420.0" spacing="8.0" styleClass="login-card">
+         <children>
+            <ImageView fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../img/logo.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="subtitle" text="Connectez-vous pour accéder à l'application" />
+            <VBox spacing="4.0">
+               <VBox.margin>
+                  <Insets top="12.0" />
+               </VBox.margin>
+               <children>
+                  <Label styleClass="field-label" text="Identifiant" />
+                  <TextField fx:id="identifiantField" promptText="Identifiant" />
+               </children>
+            </VBox>
+            <VBox spacing="4.0">
+               <children>
+                  <Label styleClass="field-label" text="Mot de passe" />
+                  <PasswordField fx:id="motDePasseField" onAction="#onConnexion" promptText="Mot de passe" />
+               </children>
+            </VBox>
+            <Label fx:id="erreurLabel" managed="false" maxWidth="Infinity" styleClass="error-label" visible="false" wrapText="true" />
+            <Button maxWidth="Infinity" onAction="#onConnexion" styleClass="btn-primary" text="Se connecter">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</StackPane>
