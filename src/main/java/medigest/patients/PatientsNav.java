@@ -37,8 +37,8 @@ public final class PatientsNav {
         btnPatients.setOnAction(e -> showList());
 
         // utilisateur connecté + déconnexion en bas de la barre latérale
-        Button btnMedecins = (Button) root.lookup("#btnMedecins");
-        Pane sidebar = (Pane) btnMedecins.getParent();
+        Button btnRdv = (Button) root.lookup("#btnRdv");
+        Pane sidebar = (Pane) btnRdv.getParent();
         Region espace = new Region();
         VBox.setVgrow(espace, Priority.ALWAYS);
         Label user = new Label(Session.get() == null ? "" :
@@ -93,7 +93,7 @@ public final class PatientsNav {
     }
 
     private static void markActive(String activeId) {
-        for (String id : List.of("#btnDashboard", "#btnPatients", "#btnRdv", "#btnMedecins")) {
+        for (String id : List.of("#btnDashboard", "#btnPatients", "#btnRdv")) {
             Node b = root.lookup(id);
             b.getStyleClass().remove("sidebar-btn-active");
             if (id.equals(activeId)) b.getStyleClass().add("sidebar-btn-active");

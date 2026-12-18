@@ -22,10 +22,10 @@
                </children>
             </StackPane>
             <Region prefHeight="16.0" />
+            <!-- Boutons du menu : onAction="#xxx" appelle la méthode xxx() de MainController -->
             <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#showDashboard" styleClass="sidebar-btn" text="Tableau de bord" />
             <Button fx:id="btnPatients" maxWidth="Infinity" onAction="#showPatients" styleClass="sidebar-btn" text="Patients" />
             <Button fx:id="btnRdv" maxWidth="Infinity" onAction="#showRdvList" styleClass="sidebar-btn" text="Rendez-vous" />
-            <Button fx:id="btnMedecins" maxWidth="Infinity" onAction="#showMedecins" styleClass="sidebar-btn" text="Médecins" />
          </children>
       </VBox>
    </left>

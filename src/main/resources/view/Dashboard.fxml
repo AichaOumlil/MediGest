@@ -4,34 +4,41 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!-- Page "Tableau de bord". fx:controller = la classe Java qui remplit cette page (DashboardController).
+     Les composants avec fx:id (lblPatients, lblAujourdhui, lblEnAttente, listeRdv) sont remplis par le contrôleur. -->
 <VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.DashboardController">
    <padding>
       <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
    </padding>
    <children>
       <Label styleClass="page-title" text="Tableau de bord" />
+      <!-- Ligne de 3 cartes de statistiques côte à côte (HBox = horizontal) ; HBox.hgrow=ALWAYS : elles se partagent la largeur -->
       <HBox spacing="18.0">
          <children>
             <VBox maxWidth="Infinity" prefWidth="1.0" spacing="4.0" styleClass="card" HBox.hgrow="ALWAYS">
                <children>
+                  <!-- Carte 1 : nombre total de patients -->
                   <Label styleClass="subtitle" text="Patients" />
                   <Label fx:id="lblPatients" styleClass="stat-number" text="0" />
                </children>
             </VBox>
             <VBox maxWidth="Infinity" prefWidth="1.0" spacing="4.0" styleClass="card" HBox.hgrow="ALWAYS">
                <children>
+                  <!-- Carte 2 : rendez-vous confirmés d'aujourd'hui -->
                   <Label styleClass="subtitle" text="Rendez-vous aujourd'hui" />
                   <Label fx:id="lblAujourdhui" styleClass="stat-number" text="0" />
                </children>
             </VBox>
             <VBox maxWidth="Infinity" prefWidth="1.0" spacing="4.0" styleClass="card" HBox.hgrow="ALWAYS">
                <children>
+                  <!-- Carte 3 : rendez-vous en attente -->
                   <Label styleClass="subtitle" text="En attente" />
                   <Label fx:id="lblEnAttente" styleClass="stat-number" text="0" />
                </children>
             </VBox>
          </children>
       </HBox>
+      <!-- Carte du bas : les 5 prochains rendez-vous (listeRdv est rempli en Java, une ligne par rendez-vous) -->
       <VBox spacing="8.0" styleClass="card">
          <children>
             <Label styleClass="dash-title" text="Prochains rendez-vous" />

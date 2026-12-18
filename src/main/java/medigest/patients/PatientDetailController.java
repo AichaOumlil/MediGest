@@ -65,9 +65,7 @@ public class PatientDetailController {
             Label date = new Label(Fmt.date(r.getDate()) + " · " + HEURE.format(r.getHeure()));
             date.getStyleClass().add("history-date");
             date.setPrefWidth(300);
-            Label medecin = new Label(r.getMedecin().toString());
-            medecin.setPrefWidth(330);
-            HBox ligne = new HBox(date, medecin, Ui.badge(r.getStatut()));
+            HBox ligne = new HBox(date, Ui.badge(r.getStatut()));
             ligne.setAlignment(Pos.CENTER_LEFT);
             ligne.getStyleClass().addAll("appt-row", "history-row");
             // clic sur une ligne = ouvrir le rendez-vous (comme dans la liste et le calendrier)
