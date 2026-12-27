@@ -1,0 +1,115 @@
+/* ===== MediGest : même palette que les maquettes ===== */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #eaf2f8;
+    -fx-text-fill: #153a5b;
+}
+.label { -fx-text-fill: #153a5b; }
+
+/* ----- sidebar ----- */
+.sidebar { -fx-background-color: #153a5b; }
+.logo { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.sidebar-btn {
+    -fx-text-fill: #cfe0ee; -fx-background-color: transparent; -fx-font-size: 15px;
+    -fx-alignment: CENTER_LEFT; -fx-padding: 10 14; -fx-background-radius: 10; -fx-cursor: hand;
+}
+.sidebar-btn:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.sidebar-btn-active, .sidebar-btn-active:hover {
+    -fx-background-color: #267e9c; -fx-text-fill: white; -fx-font-weight: bold;
+}
+
+/* ----- textes ----- */
+.page { -fx-background-color: #eaf2f8; }
+.page-title { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #153a5b; }
+.subtitle { -fx-text-fill: #4a6078; -fx-font-size: 14px; }
+.side-title { -fx-font-size: 18px; -fx-font-weight: bold; }
+.period { -fx-font-size: 16px; -fx-font-weight: bold; -fx-alignment: CENTER; }
+.field-label { -fx-font-weight: bold; -fx-text-fill: #153a5b; }
+.error-label { -fx-text-fill: #b3261e; -fx-font-size: 12px; }
+.alert-error {
+    -fx-background-color: #fbdede; -fx-text-fill: #8f1d1d; -fx-font-weight: bold;
+    -fx-background-radius: 10; -fx-padding: 12 16;
+}
+
+/* ----- cartes ----- */
+.card { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 22; }
+.legend { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 10 16; }
+
+/* ----- champs ----- */
+.text-field, .text-area, .combo-box-base {
+    -fx-background-color: white; -fx-border-color: #c5d6e2; -fx-border-radius: 10;
+    -fx-background-radius: 10; -fx-padding: 6 8;
+}
+.text-area .content { -fx-background-color: white; -fx-background-radius: 10; }
+.text-area, .text-area .scroll-pane, .text-area .viewport { -fx-background-color: transparent; }
+.combo-box-base .text-field, .date-picker .text-field {
+    -fx-border-color: transparent; -fx-background-color: transparent; -fx-padding: 0;
+}
+.combo-box-base { -fx-padding: 4 4; }
+.text-field:focused, .text-area:focused, .combo-box-base:focused { -fx-border-color: #267e9c; }
+.error-field, .error-field:focused { -fx-border-color: #b3261e; }
+
+/* ----- boutons ----- */
+.btn-primary {
+    -fx-background-color: #267e9c; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-background-radius: 10; -fx-padding: 10 18; -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #1f6c86; }
+.btn-secondary {
+    -fx-background-color: white; -fx-text-fill: #153a5b; -fx-border-color: #c5d6e2;
+    -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 9 16; -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: #f1f7fb; }
+.btn-danger-outline {
+    -fx-background-color: white; -fx-text-fill: #b3261e; -fx-border-color: #b3261e;
+    -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 9 16; -fx-cursor: hand;
+}
+.filter-btn {
+    -fx-background-color: white; -fx-text-fill: #153a5b; -fx-border-color: #c5d6e2;
+    -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 9 16; -fx-cursor: hand;
+}
+.filter-btn:selected { -fx-background-color: #153a5b; -fx-text-fill: white; -fx-border-color: #153a5b; }
+.link-btn { -fx-background-color: transparent; -fx-text-fill: #267e9c; -fx-font-weight: bold; -fx-cursor: hand; }
+
+/* ----- badges de statut (liste, calendrier, légende) ----- */
+.badge { -fx-padding: 3 12; -fx-background-radius: 20; -fx-font-weight: bold; -fx-font-size: 12px; }
+.chip  { -fx-padding: 3 8;  -fx-background-radius: 6;  -fx-font-weight: bold; -fx-font-size: 11px; -fx-cursor: hand; }
+.s-confirme   { -fx-background-color: #d3efe8; -fx-text-fill: #1b6b57; }
+.s-en_attente { -fx-background-color: #fdeccc; -fx-text-fill: #7a5410; }
+.s-annule     { -fx-background-color: #fbdede; -fx-text-fill: #8f1d1d; }
+.s-termine    { -fx-background-color: #e1e6ec; -fx-text-fill: #3b4757; }
+
+/* ----- tableau ----- */
+.table-view { -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 0; -fx-border-color: transparent; }
+.table-view .column-header-background { -fx-background-color: #f4f8fb; -fx-background-radius: 16 16 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-size: 44; }
+.table-view .column-header .label { -fx-text-fill: #4a6078; -fx-font-weight: bold; -fx-font-size: 13px; }
+.table-row-cell { -fx-cell-size: 52px; -fx-background-color: white; -fx-border-color: transparent transparent #e8eef3 transparent; }
+.table-row-cell:hover { -fx-background-color: #f4f8fb; }
+.table-row-cell:selected { -fx-background-color: #e3f1f6; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 12; -fx-text-fill: #153a5b; }
+
+/* ----- calendrier ----- */
+.transparent-scroll, .transparent-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.col-head { -fx-text-fill: #4a6078; -fx-font-weight: bold; -fx-font-size: 12px; }
+.day-cell { -fx-background-color: white; -fx-background-radius: 12; -fx-border-color: transparent; -fx-border-radius: 12; -fx-border-width: 2; -fx-cursor: hand; }
+.day-selected { -fx-border-color: #267e9c; }
+.day-num { -fx-font-weight: bold; }
+.other-month { -fx-text-fill: #9aabba; }
+.today-circle { -fx-background-color: #267e9c; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 1 8; }
+.week-head { -fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 4 8; -fx-background-radius: 8; }
+.week-head-today { -fx-background-color: #267e9c; -fx-text-fill: white; }
+.week-head-today:hover { -fx-text-fill: white; }
+.row-time { -fx-font-weight: bold; }
+.row-name { -fx-font-weight: bold; }
+.row-sub { -fx-text-fill: #4a6078; -fx-font-size: 12px; }
+.appt-row { -fx-padding: 10 4; -fx-border-color: transparent transparent #e8eef3 transparent; -fx-cursor: hand; }
+.appt-row:hover { -fx-background-color: #f4f8fb; }
+
+/* ----- tableau de bord ----- */
+.stat-number { -fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #267e9c; }
+.dash-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+
+/* ----- logo dans la sidebar (fond blanc car le logo a du texte bleu foncé) ----- */
+.logo-box { -fx-background-color: white; -fx-background-radius: 14; -fx-padding: 10; }

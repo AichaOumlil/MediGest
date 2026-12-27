@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.patients.PatientFormController">
+   <padding>
+      <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+   </padding>
+   <children>
+      <Label fx:id="titreLabel" styleClass="page-title" text="Nouveau patient" />
+      <Label fx:id="errGlobal" managed="false" maxWidth="760.0" styleClass="alert-error" visible="false" wrapText="true" />
+      <VBox maxWidth="760.0" spacing="14.0" styleClass="card">
+         <children>
+            <GridPane hgap="20.0" vgap="14.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+               </columnConstraints>
+               <children>
+                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                     <children>
+                        <Label styleClass="field-label" text="Nom" />
+                        <TextField fx:id="nomField" promptText="Nom" />
+                        <Label fx:id="nomErr" managed="false" styleClass="error-label" visible="false" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label styleClass="field-label" text="Prénom" />
+                        <TextField fx:id="prenomField" promptText="Prénom" />
+                        <Label fx:id="prenomErr" managed="false" styleClass="error-label" visible="false" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                     <children>
+                        <Label styleClass="field-label" text="Date de naissance" />
+                        <TextField fx:id="naissanceField" promptText="jj/mm/aaaa" />
+                        <Label fx:id="naissanceErr" managed="false" styleClass="error-label" visible="false" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label styleClass="field-label" text="Sexe" />
+                        <ComboBox fx:id="sexeCombo" maxWidth="Infinity" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                     <children>
+                        <Label styleClass="field-label" text="Téléphone" />
+                        <TextField fx:id="telephoneField" promptText="06 00 00 00 00" />
+                        <Label fx:id="telephoneErr" managed="false" styleClass="error-label" visible="false" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <Label styleClass="field-label" text="E-mail" />
+                        <TextField fx:id="emailField" promptText="nom@email.com" />
+                        <Label fx:id="emailErr" managed="false" styleClass="error-label" visible="false" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                     <children>
+                        <Label styleClass="field-label" text="Adresse" />
+                        <TextField fx:id="adresseField" promptText="Adresse" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                     <children>
+                        <Label styleClass="field-label" text="CIN" />
+                        <TextField fx:id="cinField" promptText="AB123456" />
+                        <Label fx:id="cinErr" managed="false" styleClass="error-label" visible="false" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+               <children>
+                  <Button onAction="#onAnnuler" styleClass="btn-secondary" text="Annuler" />
+                  <Button onAction="#onEnregistrer" styleClass="btn-primary" text="Enregistrer" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>

@@ -1,0 +1,24 @@
+/* ===== Module Patients + Connexion ===== */
+.password-field { -fx-background-color: white; -fx-border-color: #c5d6e2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 6 8; }
+.password-field:focused { -fx-border-color: #267e9c; }
+.sidebar-user { -fx-text-fill: #cfe0ee; -fx-font-size: 12px; -fx-padding: 0 0 0 14; }
+.link-btn-danger { -fx-background-color: transparent; -fx-text-fill: #b3261e; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-danger { -fx-background-color: #b3261e; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 18; -fx-cursor: hand; }
+.btn-danger:hover { -fx-background-color: #9b1c1c; }
+
+/* fiche patient */
+.avatar { -fx-background-color: #66b8b0; -fx-background-radius: 40; -fx-min-width: 64; -fx-min-height: 64; -fx-pref-width: 64; -fx-pref-height: 64; -fx-max-width: 64; -fx-max-height: 64; }
+.avatar-text { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #153a5b; }
+.info-caption { -fx-text-fill: #4a6078; -fx-font-size: 13px; }
+.info-value { -fx-font-weight: bold; -fx-font-size: 16px; }
+.history-row { -fx-padding: 12 4; }
+.history-date { -fx-font-weight: bold; }
+
+/* boîte de suppression */
+.overlay { -fx-background-color: rgba(21,58,91,0.55); }
+.dialog-card { -fx-background-color: white; -fx-background-radius: 20; -fx-padding: 28 32; }
+.dialog-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.dialog-text { -fx-text-fill: #4a6078; -fx-font-size: 15px; }
+
+/* connexion */
+.login-card { -fx-background-color: white; -fx-background-radius: 20; -fx-padding: 30 36; }
