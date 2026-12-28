@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.MedecinController">
+   <padding><Insets bottom="28.0" left="32.0" right="32.0" top="28.0" /></padding>
+   <HBox alignment="CENTER_LEFT" spacing="10.0">
+      <Label styleClass="page-title" text="Médecins" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Button onAction="#nouveau" styleClass="btn-primary" text="+ Nouveau médecin" />
+   </HBox>
+   <TableView fx:id="table" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="colNom" prefWidth="220.0" text="Médecin" />
+         <TableColumn fx:id="colSpecialite" prefWidth="200.0" text="Spécialité" />
+         <TableColumn fx:id="colTelephone" prefWidth="160.0" text="Téléphone" />
+         <TableColumn fx:id="colActions" minWidth="180.0" prefWidth="180.0" text="Actions" />
+      </columns>
+      <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+      <placeholder><Label text="Aucun médecin" /></placeholder>
+   </TableView>
+</VBox>

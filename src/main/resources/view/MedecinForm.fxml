@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Pop-up "Nouveau médecin" / "Modifier le médecin" (contrôleur : MedecinFormController) -->
+<VBox spacing="8.0" prefWidth="420.0" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="medigest.controller.MedecinFormController">
+   <padding><Insets bottom="24.0" left="28.0" right="28.0" top="24.0" /></padding>
+   <Label fx:id="lblTitre" styleClass="page-title" text="Nouveau médecin" />
+   <Label styleClass="field-label" text="Nom" />
+   <TextField fx:id="tfNom" />
+   <Label styleClass="field-label" text="Prénom" />
+   <TextField fx:id="tfPrenom" />
+   <Label styleClass="field-label" text="Spécialité" />
+   <TextField fx:id="tfSpecialite" />
+   <Label styleClass="field-label" text="Téléphone" />
+   <TextField fx:id="tfTelephone" />
+   <HBox alignment="CENTER_RIGHT" spacing="10.0">
+      <padding><Insets top="10.0" /></padding>
+      <Button cancelButton="true" onAction="#annuler" styleClass="btn-secondary" text="Annuler" />
+      <Button defaultButton="true" onAction="#enregistrer" styleClass="btn-primary" text="Enregistrer" />
+   </HBox>
+</VBox>
