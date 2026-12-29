@@ -13,12 +13,10 @@
       <ToggleGroup fx:id="modeGroup" />
    </fx:define>
    <children>
-      <!-- Ligne 1 : titre + boutons "Liste" et "+ Rendez-vous" -->
+      <!-- Ligne 1 : titre -->
       <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
             <Label styleClass="page-title" text="Calendrier" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button onAction="#nouveau" styleClass="btn-primary" text="+ Nouveau rendez-vous" />
          </children>
       </HBox>
       <!-- Ligne 2 : choix du mode (Mois/Semaine/Jour), navigation ‹ › , "Aujourd'hui" et champ "Aller à une date" -->
