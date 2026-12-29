@@ -104,7 +104,6 @@ public class CalendrierController {
         }
     }
 
-    @FXML private void nouveau()      { MainController.get().showForm(null, selected); }   // nouveau RDV, date du jour sélectionné pré-remplie
 
     // =====================================================================
     //                              RENDU
